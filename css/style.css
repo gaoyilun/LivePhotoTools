@@ -537,6 +537,7 @@ em { font-style: normal; font-weight: 700; color: inherit; }
   left: 50%;
   bottom: 18px;
   width: 222px;
+  height: 196px;
   padding: 22px 20px;
   border-radius: 18px;
   background: var(--card);
@@ -571,7 +572,8 @@ em { font-style: normal; font-weight: 700; color: inherit; }
   box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.4);
 }
 .tool__title { font-size: 18px; font-weight: 800; margin-bottom: 6px; color: var(--text); }
-.tool__text { font-size: 13px; color: var(--text-dim); line-height: 1.55; }
+/* 描述固定两行高度：三卡文案行数不同（1/2/2 行）时仍保持标题与图标位置一致，避免视觉错位 */
+.tool__text { font-size: 13px; color: var(--text-dim); line-height: 1.55; height: 40px; }
 
 /* 工具箱指示器（移动端层叠切换） */
 .toolbox__dots {
