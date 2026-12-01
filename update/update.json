@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "1.1.0",
-  "notes": "新增与增强\n· 兼容性方案选择：合成/编辑页可选「标准 XMP」（小米/OPPO/荣耀等）或「vivo」方案，加入对 vivo 专有格式的适配。本次新增实测机型：OPPO ColorOS 16（Find 9）、荣耀 MagicOS 11（Magic9 Pro Max）、vivo OriginOS 7（X300 Ultra），均采用对应方案实测支持。\n· 比例处理 5 模式：封面与视频各自支持裁剪/拉伸，含「不处理」；拉伸视频仅改显示尺寸、不重编码码流。\n· 关于弹窗：主页右上角 i 改为关于页，展示版本、构建时间、项目入口，并内置手动「检查更新」。\n· 更新链路强化：内置下载显示进度与速度、下载完成自动安装；GitHub + 蒲公英双通道互备，补齐续装授权与跨页面状态保存。\n· GIF 导出：可将视频片段导出为 GIF，分辨率、帧率、抖动可调。\n\n问题修复\n· 稳定性：全链路流式 IO 降低大文件内存占用；修复快启动后元数据偏移、旋转/音轨元数据读取、半成品清理、音量与进度条细节。",
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "notes": "更新弹窗改版：横向并列按钮、内置下载实时显示进度与速度、下载完成自动安装；修复主页背景误触进入功能页的问题。",
   "mandatory": false,
-  "apkUrl": "https://github.com/gaoyilun/LivePhotoTools/releases/download/v1.1.0/com.elleng.livephototools-1.1.0-universal-release.apk",
+  "apkUrl": "https://github.com/gaoyilun/LivePhotoTools/releases/download/v1.0.1/com.elleng.livephototools-1.0.1-universal-release.apk",
   "fallbackUrl": "https://www.pgyer.com/LivePhotoTools"
 }
