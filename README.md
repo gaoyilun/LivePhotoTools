@@ -2,17 +2,14 @@
 
 # 实况工具箱 · Live Photo Tools
 
-![app icon](icon.png)
+<img src="icon.png" width="96" style="border-radius: 18px;" alt="app icon"/>
 
 **一款专注于 Android 实况照片（Live Photo / Motion Photo）的本地处理工具**
 
-![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android\&logoColor=white)
-
-![Written in](https://img.shields.io/badge/Written%20in-Kotlin-7F52FF?logo=kotlin\&logoColor=white)
-
-![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20%2B%20MIUI--X-blue)
-
-![License](https://img.shields.io/badge/License-Proprietary-lightgrey)
+[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)](https://www.android.com)
+[![Written in](https://img.shields.io/badge/Written%20in-Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20%2B%20MIUI--X-blue)](https://developer.android.com/compose)
+[![License](https://img.shields.io/badge/License-Proprietary-lightgrey)](#许可证)
 
 </div>
 
