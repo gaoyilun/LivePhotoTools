@@ -48,9 +48,11 @@
 
 ## 📖 使用方式
 
-1. 在 [**Releases**](https://github.com/gaoyilun/LivePhotoTools/releases) 页面下载最新 APK 并安装；
+1. 下载最新 APK 并安装：优先 [**GitHub Releases**](https://github.com/gaoyilun/LivePhotoTools/releases)；境内访问受限时可用 [**Gitee 镜像**](https://gitee.com/gaoyilun/LivePhotoTools/releases) 或 [**蒲公英**](https://www.pgyer.com/LivePhotoTools)；
 2. 打开应用，主页选择「Live 合成 / 提取 / 编辑」；
 3. 按提示选择图片或视频，处理完成后结果保存到相册或指定位置。
+
+项目主页：https://gaoyilun.github.io/LivePhotoTools/ ｜ 源码仓库：[GitHub](https://github.com/gaoyilun/LivePhotoTools) · [Gitee](https://gitee.com/gaoyilun/LivePhotoTools)
 
 ## 🛠️ 技术栈
 
