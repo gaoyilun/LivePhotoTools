@@ -25,6 +25,22 @@
 | 🔒 **本地优先**    | 全部处理在设备本地完成，无需上传云端，保护隐私                     |
 | 🌗 **自适应布局**   | 适配常规屏幕与分屏小窗，紧凑比例下自动调整布局、避免遮挡                |
 
+## 📸 界面预览
+
+<p align="center">
+  <img src="shot-compose.png" width="230" alt="Live 合成"/>
+  &nbsp;&nbsp;
+  <img src="shot-extract.png" width="230" alt="Live 提取"/>
+  &nbsp;&nbsp;
+  <img src="shot-edit.png" width="230" alt="Live 编辑"/>
+</p>
+
+<p align="center">
+  <sub><b>Live 合成</b> · 图片 + 视频合成实况</sub>&nbsp;&nbsp;&nbsp;&nbsp;
+  <sub><b>Live 提取</b> · 提取封面 / 视频 / GIF</sub>&nbsp;&nbsp;&nbsp;&nbsp;
+  <sub><b>Live 编辑</b> · 倍速 / 音轨 / 比例</sub>
+</p>
+
 ## 📱 设备兼容性
 
 | 设备 / 系统                           | 支持情况            |
