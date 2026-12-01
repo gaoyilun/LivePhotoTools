@@ -2,14 +2,17 @@
 
 # 实况工具箱 · Live Photo Tools
 
-<img src="icon.png" width="96" style="border-radius: 18px;" alt="app icon"/>
+![app icon](icon.png)
 
 **一款专注于 Android 实况照片（Live Photo / Motion Photo）的本地处理工具**
 
-[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)](https://www.android.com)
-[![Written in](https://img.shields.io/badge/Written%20in-Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20%2B%20MIUI--X-blue)](https://developer.android.com/compose)
-[![License](https://img.shields.io/badge/License-Proprietary-lightgrey)](#许可证)
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android\&logoColor=white)
+
+![Written in](https://img.shields.io/badge/Written%20in-Kotlin-7F52FF?logo=kotlin\&logoColor=white)
+
+![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20%2B%20MIUI--X-blue)
+
+![License](https://img.shields.io/badge/License-Proprietary-lightgrey)
 
 </div>
 
@@ -17,28 +20,33 @@
 
 ## ✨ 功能特性
 
-| 功能 | 说明 |
-| :--- | :--- |
+| 功能             | 说明                                          |
+| :------------- | :------------------------------------------ |
 | 🧩 **Live 合成** | 选择一张图片 + 一段视频，合成为实况照片（Motion Photo），可直接存入相册 |
-| 🔍 **Live 提取** | 从实况照片中提取静态封面图片、视频，或导出为 GIF 动图 |
-| ✂️ **Live 编辑** | 编辑已有实况：重选封面帧、调整播放速度、替换或编辑音轨 |
-| 🔒 **本地优先** | 全部处理在设备本地完成，无需上传云端，保护隐私 |
-| 🌗 **自适应布局** | 适配常规屏幕与分屏小窗，紧凑比例下自动调整布局、避免遮挡 |
+| 🔍 **Live 提取** | 从实况照片中提取静态封面图片、视频，或导出为 GIF 动图               |
+| ✂️ **Live 编辑** | 编辑已有实况：重选封面帧、调整播放速度、替换或编辑音轨                 |
+| 🔒 **本地优先**    | 全部处理在设备本地完成，无需上传云端，保护隐私                     |
+| 🌗 **自适应布局**   | 适配常规屏幕与分屏小窗，紧凑比例下自动调整布局、避免遮挡                |
 
 ## 📱 设备兼容性
 
-| 设备 / 系统 | 支持情况 |
-| :--- | :--- |
-| 小米 HyperOS 3（REDMI K90） | ✅ 支持 |
-| 小米 HyperOS 1（Redmi Note 12 Turbo） | ⭕️ 部分支持 \* |
+| 设备 / 系统                           | 支持情况            |
+| :-------------------------------- | :-------------- |
+| 小米 HyperOS 3（REDMI K90）           | ✅ 支持（标准 XMP 方案） |
+| 小米 HyperOS 1（Redmi Note 12 Turbo） | ⭕️ 部分支持 *       |
+| OPPO ColorOS 16（Find 9）           | ✅ 支持（标准 XMP 方案） |
+| 荣耀 MagicOS 11（Magic9 Pro Max）     | ✅ 支持（标准 XMP 方案） |
+| vivo OriginOS 7（X300 Ultra）       | ✅ 支持（vivo 方案）   |
 
-> \* 小米 HyperOS 1（Redmi Note 12 Turbo）目前仅支持「Live 提取」，合成 / 编辑暂未验证。
+> \* 小米 HyperOS 1（Redmi Note 12 Turbo）目前仅支持「Live 提取」，合成 / 编辑暂不支持导出。
+>
+> 合成 / 编辑页可选择兼容性方案：小米 / OPPO / 荣耀等机型用「标准 XMP」，vivo 新系统需选「vivo」方案。
 >
 > 欢迎在 Issue 中分享你的机型与系统版本测试结果，帮助完善兼容性列表。
 
 ## 🚀 运行要求
 
-- **系统版本**：Android 8.0（API 26）及以上
+- **系统版本**：Android 7.0（API 24）及以上
 - **权限**：仅访问你主动选择的媒体文件（通过系统文件选择器，不私自读取相册）
 
 ## 📖 使用方式
@@ -66,6 +74,6 @@ A：部分厂商相册对 Motion Photo 的兼容不同。建议优先使用 Goog
 
 ---
 
-<p align="center">
-  Made with ❤️ on Android
+<p align="center">  
+  Made with ❤️ on Android  
 </p>
