@@ -1091,9 +1091,28 @@ em { font-style: normal; font-weight: 700; color: inherit; }
   padding: clamp(88px, 10vh, 110px) 24px;
 }
 
-/* 页脚并入 FAQ 屏 */
+/* 页脚固定在 FAQ 屏最下方，背景全宽平铺（与顶栏一致） */
+#faq {
+  position: relative;
+  padding-bottom: 270px;
+}
 #faq .footer {
-  margin-top: 56px;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100vw;
+  margin-top: 0;
+}
+
+@media (max-width: 860px) {
+  #faq {
+    padding-top: 64px;
+    padding-bottom: 220px;
+  }
+  #faq .section__head {
+    margin-bottom: 28px;
+  }
 }
 
 /* ---------- 减少动态偏好 ---------- */
