@@ -42,7 +42,11 @@
 /* ---------- 基础 ---------- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 0;
+}
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
@@ -1069,6 +1073,30 @@ em { font-style: normal; font-weight: 700; color: inherit; }
   .download__row { flex-direction: column; align-items: flex-start; }
   .download__foot { flex-direction: column; gap: 10px; }
   .footer__inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- 整屏翻页（原生 CSS Scroll Snap） ---------- */
+/* 每屏端点强制吸附、一次滑动只进一屏；内容超高的屏允许屏内滚动，不会停在两屏之间 */
+.hero,
+.section,
+.footer {
+  min-height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(88px, 10vh, 110px) 24px;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
 }
 
 /* ---------- 减少动态偏好 ---------- */
