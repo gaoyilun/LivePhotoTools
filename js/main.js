@@ -531,6 +531,7 @@
     startType();
 
     localStorage.setItem("lpt-lang", lang);
+    layoutFaq();
   }
 
   if (langBtn) {
@@ -612,6 +613,41 @@
     }, { passive: false });
   }
 
-  /* ---------- 13. 页面入场 ---------- */
+  /* ---------- 13. FAQ 折叠态居中（固定偏移，展开不跳动） ---------- */
+  function layoutFaq() {
+    const faqSection = document.getElementById("faq");
+    if (!faqSection || faqSection.querySelector("details[open]")) return;
+    const head = faqSection.querySelector(".section__head");
+    const list = faqSection.querySelector(".faq");
+    const footer = faqSection.querySelector(".footer");
+    if (!head || !list || !footer) return;
+    const contentH =
+      head.offsetHeight + parseFloat(getComputedStyle(head).marginBottom) + list.offsetHeight;
+    const navH = document.querySelector(".nav").offsetHeight || 70;
+    const avail = window.innerHeight - footer.offsetHeight - navH;
+    const top = Math.max(88, navH + (avail - contentH) / 2);
+    faqSection.style.setProperty("--faq-top", Math.round(top) + "px");
+  }
+  layoutFaq();
+  window.addEventListener("resize", layoutFaq, { passive: true });
+  window.addEventListener("load", layoutFaq);
+
+  document.querySelectorAll("#faq details summary").forEach((s) => {
+    s.addEventListener("click", (e) => {
+      e.preventDefault();
+      const d = s.closest("details");
+      const y = window.scrollY;
+      document.documentElement.style.scrollSnapType = "none";
+      d.open = !d.open;
+      window.scrollTo({ top: y, behavior: "instant" });
+      requestAnimationFrame(() => {
+        if (Math.abs(window.scrollY - y) > 2) {
+          window.scrollTo({ top: y, behavior: "instant" });
+        }
+      });
+    }, { capture: true });
+  });
+
+  /* ---------- 14. 页面入场 ---------- */
   document.body.classList.add("loaded");
 })();
