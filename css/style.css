@@ -637,6 +637,7 @@ em { font-style: normal; font-weight: 700; color: inherit; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(20px, 4vw, 44px);
+  width: 100%;
   max-width: 980px;
   margin: 72px auto 0;
 }
@@ -1075,14 +1076,12 @@ em { font-style: normal; font-weight: 700; color: inherit; }
   .footer__inner { flex-direction: column; align-items: flex-start; }
 }
 
-/* ---------- 整屏翻页（原生 CSS Scroll Snap） ---------- */
-/* 每屏端点强制吸附、一次滑动只进一屏；内容超高的屏允许屏内滚动，不会停在两屏之间 */
+/* ---------- 整屏翻页（CSS Scroll Snap + JS 单屏分页） ---------- */
+/* 屏边界吸附；超高屏的屏内滚动与屏间单步切换由 main.js 接管 */
 .hero,
-.section,
-.footer {
+.section {
   min-height: 100svh;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .section {
@@ -1092,11 +1091,9 @@ em { font-style: normal; font-weight: 700; color: inherit; }
   padding: clamp(88px, 10vh, 110px) 24px;
 }
 
-.footer {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 28px;
+/* 页脚并入 FAQ 屏 */
+#faq .footer {
+  margin-top: 56px;
 }
 
 /* ---------- 减少动态偏好 ---------- */
