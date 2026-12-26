@@ -632,20 +632,35 @@
   window.addEventListener("resize", layoutFaq, { passive: true });
   window.addEventListener("load", layoutFaq);
 
-  document.querySelectorAll("#faq details summary").forEach((s) => {
-    s.addEventListener("click", (e) => {
+  function setFaqOpen(d, open) {
+    if (d.open === open) return;
+    const y = window.scrollY;
+    document.documentElement.style.scrollSnapType = "none";
+    d.open = open;
+    window.scrollTo({ top: y, behavior: "instant" });
+    requestAnimationFrame(() => {
+      if (Math.abs(window.scrollY - y) > 2) {
+        window.scrollTo({ top: y, behavior: "instant" });
+      }
+    });
+  }
+
+  const canHoverFaq = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  document.querySelectorAll("#faq details").forEach((d) => {
+    let pinned = false;
+    d.querySelector("summary").addEventListener("click", (e) => {
       e.preventDefault();
-      const d = s.closest("details");
-      const y = window.scrollY;
-      document.documentElement.style.scrollSnapType = "none";
-      d.open = !d.open;
-      window.scrollTo({ top: y, behavior: "instant" });
-      requestAnimationFrame(() => {
-        if (Math.abs(window.scrollY - y) > 2) {
-          window.scrollTo({ top: y, behavior: "instant" });
-        }
-      });
+      pinned = canHoverFaq ? !pinned : !d.open;
+      setFaqOpen(d, pinned);
     }, { capture: true });
+    if (canHoverFaq) {
+      d.addEventListener("pointerenter", () => {
+        if (!pinned) setFaqOpen(d, true);
+      });
+      d.addEventListener("pointerleave", () => {
+        if (!pinned) setFaqOpen(d, false);
+      });
+    }
   });
 
   /* ---------- 14. 页面入场 ---------- */
