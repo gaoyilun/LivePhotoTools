@@ -543,6 +543,75 @@
 
   applyI18n(currentLang);
 
-  /* ---------- 12. 页面入场 ---------- */
+  /* ---------- 12. 整屏分页控制 ---------- */
+  /* CSS Scroll Snap 的 mandatory 吸附只能保证停在屏边界；对内容超出一屏的
+     区块（移动端功能/兼容性页）改由此处接管：屏内可滚，到边界后一次手势只切一屏。 */
+  const pages = Array.from(document.querySelectorAll("main > section"));
+  let pageLockUntil = 0;
+
+  function pageIndexAt(y) {
+    let idx = 0;
+    pages.forEach((p, i) => {
+      if (p.offsetTop <= y + 4) idx = i;
+    });
+    return idx;
+  }
+
+  function goToPage(i) {
+    if (i < 0 || i >= pages.length) return;
+    pageLockUntil = performance.now() + 720;
+    window.scrollTo({ top: pages[i].offsetTop, behavior: "smooth" });
+  }
+
+  function advancePage(dir) {
+    const idx = pageIndexAt(window.scrollY);
+    const page = pages[idx];
+    const top = page.offsetTop;
+    const bottom = top + page.offsetHeight;
+    const vh = window.innerHeight;
+    if (page.offsetHeight > vh + 2) {
+      const atBottom = window.scrollY + vh >= bottom - 3;
+      const atTop = window.scrollY <= top + 3;
+      if ((dir > 0 && !atBottom) || (dir < 0 && !atTop)) {
+        document.documentElement.style.scrollSnapType = "none";
+        return false;
+      }
+    }
+    document.documentElement.style.scrollSnapType = "";
+    goToPage(idx + dir);
+    return true;
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", () => {
+      document.documentElement.style.scrollSnapType = "";
+      pageLockUntil = performance.now() + 720;
+    });
+  });
+
+  if (!prefersReduced) {
+    window.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      if (performance.now() < pageLockUntil) { e.preventDefault(); return; }
+      if (advancePage(e.deltaY > 0 ? 1 : -1)) e.preventDefault();
+    }, { passive: false });
+
+    let tStartX = null, tStartY = null;
+    window.addEventListener("touchstart", (e) => {
+      tStartX = e.touches[0].clientX;
+      tStartY = e.touches[0].clientY;
+    }, { passive: true });
+    window.addEventListener("touchend", (e) => {
+      if (tStartX == null || tStartY == null) return;
+      const dx = e.changedTouches[0].clientX - tStartX;
+      const dy = e.changedTouches[0].clientY - tStartY;
+      tStartX = tStartY = null;
+      if (Math.abs(dy) < 40 || Math.abs(dx) > Math.abs(dy)) return;
+      if (performance.now() < pageLockUntil) return;
+      advancePage(dy < 0 ? 1 : -1);
+    }, { passive: false });
+  }
+
+  /* ---------- 13. 页面入场 ---------- */
   document.body.classList.add("loaded");
 })();
