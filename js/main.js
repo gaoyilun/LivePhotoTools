@@ -421,20 +421,20 @@
     typeTimer = setTimeout(type, delay);
   }
 
-  /* ---------- 8. 导航高亮（scrollspy） ---------- */
-  const sections = document.querySelectorAll("main section[id]");
+  /* ---------- 8. 导航高亮（按当前屏，首屏不高亮） ---------- */
   const spyLinks = navLinks.querySelectorAll('a[href^="#"]');
-  const spyIO = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          spyLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
-        }
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px" }
-  );
-  sections.forEach((s) => spyIO.observe(s));
+  function updateNavActive() {
+    const y = window.scrollY;
+    let activeId = "";
+    document.querySelectorAll("main > section").forEach((s) => {
+      if (s.id && s.offsetTop <= y + 4) activeId = s.id;
+    });
+    spyLinks.forEach((a) =>
+      a.classList.toggle("active", a.getAttribute("href") === "#" + activeId)
+    );
+  }
+  window.addEventListener("scroll", updateNavActive, { passive: true });
+  updateNavActive();
 
   /* ---------- 9. 回到顶部 ---------- */
   const backTop = document.getElementById("backTop");
